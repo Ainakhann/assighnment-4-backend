@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Connect &amp; Communication Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Secure Connect &amp; Communication Platform</h1>
+      <p class="subtitle">BCA Lab 4 Assignment &mdash; Node.js, Express, MongoDB, JWT, RBAC, Notes API &amp; Socket.IO</p>
+    </div>
+    <div id="sessionBar" class="session-bar">
+      <span id="sessionStatus">Not logged in</span>
+      <button id="logoutBtn" class="btn btn-secondary hidden">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. Register & Login -->
+    <section class="grid-two">
+      <div class="card">
+        <h2>1. Register (Signup)</h2>
+        <form id="registerForm">
+          <label>Username
+            <input type="text" id="regUsername" placeholder="e.g. rahul" required />
+          </label>
+          <label>Email
+            <input type="email" id="regEmail" placeholder="e.g. rahul@example.com" required />
+          </label>
+          <label>Password (min 6 chars)
+            <input type="password" id="regPassword" placeholder="******" required />
+          </label>
+          <button type="submit" class="btn btn-primary">Register Account</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>2. Login (Get JWT)</h2>
+        <form id="loginForm">
+          <label>Email
+            <input type="email" id="loginEmail" placeholder="e.g. rahul@example.com" required />
+          </label>
+          <label>Password
+            <input type="password" id="loginPassword" placeholder="******" required />
+          </label>
+          <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+        <div class="token-box">
+          <strong>Stored JWT Token:</strong>
+          <code id="tokenDisplay">None</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Profile & Protected Route Test -->
+    <section class="card">
+      <h2>3. Protected Profile &amp; Auth Check</h2>
+      <div class="btn-row">
+        <button id="getProfileBtn" class="btn btn-primary">Fetch My Profile (With JWT)</button>
+        <button id="testNoTokenBtn" class="btn btn-warning">Test Profile Without Token (401)</button>
+      </div>
+      <div id="profileResult" class="info-box">Log in and click "Fetch My Profile" to view protected user details.</div>
+    </section>
+
+    <!-- 3. Personal Notes CRUD -->
+    <section class="card">
+      <h2>4. Secure Notes API (Personal CRUD)</h2>
+      <form id="noteForm" class="inline-form">
+        <input type="hidden" id="editingNoteId" />
+        <input type="text" id="noteTitle" placeholder="Note title" required />
+        <input type="text" id="noteContent" placeholder="Write your note content..." required />
+        <button type="submit" id="saveNoteBtn" class="btn btn-primary">Add Note</button>
+        <button type="button" id="cancelEditBtn" class="btn btn-secondary hidden">Cancel</button>
+      </form>
+      <div class="btn-row">
+        <button id="loadNotesBtn" class="btn btn-secondary">Refresh My Notes</button>
+      </div>
+      <ul id="notesList" class="notes-list"></ul>
+    </section>
+
+    <!-- 4. Real-Time Chat (Socket.IO) -->
+    <section class="card">
+      <h2>5. Real-Time Chat (Socket.IO + JWT)</h2>
+      <div class="chat-controls">
+        <label>Room:
+          <select id="roomSelect">
+            <option value="general">#general</option>
+            <option value="study">#study</option>
+            <option value="announcements">#announcements</option>
+          </select>
+        </label>
+        <button id="connectChatBtn" class="btn btn-primary">Connect Chat</button>
+        <span id="chatStatus" class="badge">Disconnected</span>
+      </div>
+      <div id="chatMessages" class="chat-box"></div>
+      <div id="typingIndicator" class="typing-text"></div>
+      <form id="chatForm" class="inline-form">
+        <input type="text" id="chatInput" placeholder="Type a message..." />
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form>
+    </section>
+
+    <!-- 5. Admin RBAC Panel -->
+    <section class="card">
+      <h2>6. Admin Panel (Role-Based Access Control)</h2>
+      <p class="hint">Normal users receive <code>403 Forbidden</code>. Admin users can inspect all users, notes, and EventEmitter logs.</p>
+      <div class="btn-row">
+        <button id="adminUsersBtn" class="btn btn-primary">GET /api/admin/users</button>
+        <button id="adminNotesBtn" class="btn btn-secondary">GET /api/admin/notes</button>
+        <button id="adminStatsBtn" class="btn btn-secondary">GET /api/admin/stats &amp; Events</button>
+      </div>
+      <pre id="adminOutput" class="console-box">Click an Admin endpoint button above to test RBAC...</pre>
+    </section>
+
+    <!-- Live API Output Console -->
+    <section class="card">
+      <h2>API Response Log</h2>
+      <pre id="apiLog" class="console-box">Waiting for requests...</pre>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
